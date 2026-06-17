@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+  --color-glass: rgba(10, 10, 10, 0.65);
+  --color-glass-light: rgba(255, 255, 255, 0.08);
+  --color-gold: #e5c158;
+  --color-drama-pink: #ffa3b1;
+  --color-funny-yellow: #facc15;
+  
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  
+  --animate-film-grain: film-grain-anim 0.4s steps(6) infinite;
+  --animate-sakura: sakura-fall-anim 8s linear infinite;
+  --animate-rain: rain-anim 1s linear infinite;
+  --animate-glitch: glitch-anim 0.8s ease-in-out infinite alternate;
+}
+
+/* Base styling */
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  scroll-behavior: auto !important; /* Managed by Lenis */
+}
+
+/* Custom Film Grain effect */
+.film-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml,%3Csvg viewBox="0%200%20200%20200"%20xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter%20id="noiseFilter"%3E%3CfeTurbulence%20type="fractalNoise"%20baseFrequency="0.9"%20numOctaves="3"%20stitchTiles="stitch"/%3E%3C/filter%3E%3Crect%20width="100%25"%20height="100%25"%20filter="url(%23noiseFilter)"/%3E%3C/svg%3E') repeat;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Glassmorphism styling */
+.glass-panel {
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Custom animations keys */
+@keyframes film-grain-anim {
+  0%, 100% { transform:translate(0, 0); }
+  10% { transform:translate(-5%, -10%); }
+  30% { transform:translate(-15%, 5%); }
+  50% { transform:translate(5%, 15%); }
+  70% { transform:translate(-5%, 10%); }
+  90% { transform:translate(10%, -5%); }
+}
+
+@keyframes sakura-fall-anim {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(105vh) translateX(120px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rain-anim {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 40px 400px; }
+}
+
+@keyframes glitch-anim {
+  0% {
+    text-shadow: 1px 0 0 rgba(255,0,0,0.5), -1px 0 0 rgba(0,255,255,0.5);
+  }
+  100% {
+    text-shadow: -1px 0 0 rgba(255,0,0,0.5), 1px 0 0 rgba(0,255,255,0.5);
+  }
+}
+
+/* Lenis Custom Smooth Scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444444;
+}
+
+/* Comic dialog bubble styling */
+.comic-bubble {
+  position: relative;
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid #000000;
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.comic-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 24px;
+  border-width: 15px 15px 0 0;
+  border-style: solid;
+  border-color: #ffffff transparent;
+  display: block;
+  width: 0;
+}
+
+.comic-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -19px;
+  left: 22px;
+  border-width: 17px 17px 0 0;
+  border-style: solid;
+  border-color: #000000 transparent;
+  display: block;
+  width: 0;
+  z-index: -1;
+}
+
+/* Sakura flower petals */
+.sakura-petal {
+  position: absolute;
+  background: linear-gradient(135deg, #ffccd5, #ffb3c1);
+  border-radius: 15px 0px 15px 15px;
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+/* Confetti particles */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  opacity: 0.9;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Netflix style typography */
+.netflix-logo {
+  font-family: 'Bebas Neue', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #e50914;
+  letter-spacing: 0.04em;
+  font-weight: 900;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.65), 0 4px 8px rgba(229, 9, 20, 0.15);
+  display: inline-block;
+  transform: scaleY(1.08) scaleX(0.95);
+  transform-origin: center;
+  transition: all 0.3s ease;
+}
+
+.netflix-logo:hover {
+  color: #ff1e27;
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.45);
+  transform: scaleY(1.08) scaleX(0.95) scale(1.02);
+}
